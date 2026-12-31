@@ -332,13 +332,15 @@
       radial-gradient(260px 160px at 18% 85%, rgba(97, 243, 242, 0.14), transparent 68%),
       linear-gradient(145deg, #040608 0%, #0d1317 56%, #070a0d 100%);
   }
-  .pz-logo {
-    width: 78px;
-    height: 78px;
+  .card-art img.pz-logo {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
     image-rendering: pixelated;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     filter: drop-shadow(0 0 14px rgba(97, 243, 242, 0.42));
   }
+  .card:hover .card-art img.pz-logo { transform: scale(1.06); }
   .pz-title {
     font-size: clamp(20px, 2.5vw, 25px);
     font-weight: 850;
@@ -540,7 +542,6 @@
         </div>
         <div class="card-actions">
           <a class="btn btn-sunset" href="./mods/">Enter Mod Suite</a>
-          <a class="btn" href="https://1world-studios.github.io/1World-Dashboard/">Dashboard Site</a>
         </div>
       </div>
     </article>
