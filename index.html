@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1World Studios — Modular Mods &amp; Shared Frosted-Glass Theme Ecosystem</title>
+<meta name="description" content="Official home of 1World Studios — modular, zero-stutter DX12 mods for build 1.0.2.1 (VISE / ViceHook) including 1World-Dashboard, the Community Theme Pack Hub, and upcoming 1World-Drive." />
+<style>
+  :root {
+    --bg: #08090f;
+    --glass: rgba(24, 29, 44, 0.62);
+    --glass-hover: rgba(33, 40, 60, 0.78);
+    --border: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --text: #f2f5fb;
+    --text-soft: #b2bccf;
+    --text-muted: #7a859d;
+    --coral: #ff8c72;
+    --coral-soft: rgba(255, 140, 114, 0.16);
+    --aqua: #6ceae0;
+    --aqua-soft: rgba(108, 234, 224, 0.14);
+    --gold: #ffd384;
+    --gold-soft: rgba(255, 211, 132, 0.15);
+    --violet: #c59cff;
+    --violet-soft: rgba(197, 156, 255, 0.16);
+    --radius-xl: 22px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.46);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(980px 540px at 12% -6%, rgba(255, 140, 114, 0.19), transparent 65%),
+      radial-gradient(880px 520px at 88% 0%, rgba(108, 234, 224, 0.15), transparent 62%),
+      radial-gradient(760px 500px at 50% 106%, rgba(197, 156, 255, 0.12), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--aqua); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.2px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--aqua);
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 26px 22px 68px;
+  }
+
+  /* Shared 1World Studios Topbar */
+  .topbar {
+    position: sticky;
+    top: 14px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    margin-bottom: 26px;
+    background: rgba(16, 20, 32, 0.80);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    text-decoration: none !important;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0b0d14;
+    background: linear-gradient(135deg, var(--coral), var(--gold) 52%, var(--aqua));
+    box-shadow: 0 4px 16px rgba(255, 140, 114, 0.35);
+  }
+  .brand-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 650;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    text-decoration: none !important;
+  }
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .btn-active {
+    background: var(--coral-soft);
+    border-color: rgba(255, 140, 114, 0.52);
+    color: #fff;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff8c72, #ff6c8a);
+    color: #0b0d14;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 24px rgba(255, 120, 125, 0.28);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #ff9d86, #ff809a);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .btn-aqua {
+    background: linear-gradient(135deg, rgba(108, 234, 224, 0.20), rgba(108, 234, 224, 0.10));
+    color: var(--aqua);
+    border-color: rgba(108, 234, 224, 0.35);
+  }
+  .btn-aqua:hover {
+    background: linear-gradient(135deg, rgba(108, 234, 224, 0.30), rgba(108, 234, 224, 0.16));
+    border-color: rgba(108, 234, 224, 0.62);
+  }
+  .btn-disabled {
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 34px 34px;
+    margin-bottom: 26px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012)),
+      var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--coral), var(--gold), var(--aqua), transparent);
+    opacity: 0.85;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(255, 211, 132, 0.32);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(30px, 4.6vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--coral), var(--gold), var(--aqua));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    margin: 0 0 24px;
+    max-width: 800px;
+    font-size: 16px;
+    color: var(--text-soft);
+  }
+  .hero-actions {
+    display: flex;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .hero-metrics {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(8, 10, 16, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .metric strong { font-size: 15.5px; color: var(--text); }
+
+  /* Section label */
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+  }
+  .section-label h2 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+  }
+  .section-label span {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  /* Portfolio Grid */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .mod-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+      var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .mod-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 140, 114, 0.36);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.016)),
+      var(--glass-hover);
+  }
+  .mod-card.teaser {
+    border-style: dashed;
+    border-color: rgba(197, 156, 255, 0.36);
+  }
+  .mod-card.teaser:hover {
+    border-color: rgba(197, 156, 255, 0.62);
+  }
+
+  .card-art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0b0e17;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .card-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .mod-card:hover .card-art img { transform: scale(1.03); }
+
+  /* Stylized Coming Soon artwork for 1World-Drive */
+  .teaser-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background:
+      radial-gradient(280px 180px at 22% 20%, rgba(255, 140, 114, 0.26), transparent 68%),
+      radial-gradient(280px 180px at 80% 80%, rgba(108, 234, 224, 0.22), transparent 68%),
+      radial-gradient(260px 160px at 55% 45%, rgba(197, 156, 255, 0.20), transparent 72%),
+      linear-gradient(135deg, #0d101b 0%, #15192b 100%);
+  }
+  .teaser-title {
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--coral), var(--gold), var(--aqua));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 6px;
+  }
+  .teaser-sub {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  .art-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .tag-live { background: rgba(12, 26, 28, 0.85); color: var(--aqua); border: 1px solid rgba(108, 234, 224, 0.50); }
+  .tag-sdk  { background: rgba(24, 20, 14, 0.85); color: var(--gold); border: 1px solid rgba(255, 211, 132, 0.50); }
+  .tag-soon { background: rgba(22, 16, 34, 0.85); color: var(--violet); border: 1px solid rgba(197, 156, 255, 0.55); }
+  .tag-ver  { background: rgba(12, 15, 24, 0.82); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.18); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 22px 22px;
+  }
+  .card-body h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 750;
+    color: var(--text);
+  }
+  .card-body p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--text-soft);
+    flex: 1;
+  }
+  .mini-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .mini-chip {
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(8, 10, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: var(--text-soft);
+  }
+  .card-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+  .card-actions .btn { flex: 1; min-width: 130px; }
+
+  /* Studio Pillars */
+  .pillars-panel {
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+  }
+  .pillars-panel h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .pillar {
+    padding: 17px 18px;
+    border-radius: 14px;
+    background: rgba(8, 10, 16, 0.50);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pillar-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 6px;
+  }
+  .pillar h4 { margin: 0 0 6px; font-size: 15.5px; color: var(--text); }
+  .pillar p { margin: 0; font-size: 13.4px; color: var(--text-soft); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 8px;
+  }
+  .footer a { color: var(--text-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Shared 1World Studios Navigation Bar -->
+  <header class="topbar">
+    <a class="brand" href="./">
+      <div class="brand-mark">1W</div>
+      <div>
+        1World Studios
+        <span class="brand-sub">Official Mod Suite</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a class="btn btn-active" href="./">Studio Home</a>
+      <a class="btn" href="https://1world-studios.github.io/1World-Dashboard/">1World-Dashboard</a>
+      <a class="btn" href="https://1world-studios.github.io/1World-Dashboard-DLC/">Community Theme Hub</a>
+      <a class="btn" href="https://github.com/1World-Studios" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <!-- Studio Hero -->
+  <section class="hero">
+    <div class="eyebrow">1World Studios &middot; Build 1.0.2.1 (Windows x64 &middot; VISE / ViceHook)</div>
+    <h1>Cohesive, Zero-Stutter <span>In-Process Mods</span></h1>
+    <p>
+      Welcome to <strong>1World Studios</strong> — home of modular, all-in-one immersion mods engineered to run cleanly
+      in-process on DX12 with zero Frame Gen stutter, full HDR support, one unified <strong>Frosted-Glass UI</strong>,
+      and a shared <code>plugins\1World-Themes\</code> ecosystem across every mod we build.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://1world-studios.github.io/1World-Dashboard/">Explore 1World-Dashboard</a>
+      <a class="btn btn-aqua" href="https://1world-studios.github.io/1World-Dashboard-DLC/">Browse Community Theme Hub</a>
+      <a class="btn" href="https://github.com/1World-Studios" target="_blank" rel="noopener">Follow on GitHub</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric"><strong id="dash-ver-metric">v4.2.1</strong> 1World-Dashboard Latest</div>
+      <div class="metric"><strong id="hub-packs-metric">1+</strong> Hub Theme Packs</div>
+      <div class="metric"><strong>21+</strong> Shared Glass Menu Themes</div>
+      <div class="metric"><strong>DX12 + HDR</strong> Native In-Process Overlay</div>
+    </div>
+  </section>
+
+  <!-- Mod Portfolio -->
+  <div class="section-label">
+    <h2>1World Studios Projects</h2>
+    <span>One shared UI language &middot; One shared Theme Pack folder</span>
+  </div>
+
+  <main class="portfolio-grid">
+
+    <!-- 1World-Dashboard -->
+    <article class="mod-card">
+      <div class="card-art">
+        <img src="https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/1world_dashboard_v4_banner.jpg" alt="1World-Dashboard Showcase" />
+        <div class="art-badges">
+          <span class="pill-tag tag-live">Live Release</span>
+          <span class="pill-tag tag-ver" id="dash-ver-card">v4.2.1</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>1World-Dashboard</h3>
+        <p>
+          8 dedicated auto-switching vehicle cockpits (+ auto-EV), 15 structurally unique built-in HUD themes,
+          21 Frosted-Glass Menu Themes, 1-Click Curated Showcase &amp; 5 Saved Snapshot Slots, Multi-Stop Quick Nav,
+          Opt-In Smart GPS Routing, Dynamic Minimap Zoom, and optional driving immersion in one lightweight <code>.asi</code>.
+        </p>
+        <div class="mini-chips">
+          <span class="mini-chip">8 Cockpits + EV</span>
+          <span class="mini-chip">15 Core Themes</span>
+          <span class="mini-chip">Curated Showcase</span>
+          <span class="mini-chip">Smart GPS &amp; Drive Assist</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://1world-studios.github.io/1World-Dashboard/">Open Mod Site</a>
+          <a class="btn" href="https://github.com/1World-Studios/1World-Dashboard/releases/latest" target="_blank" rel="noopener">Download</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Community Theme Pack Hub -->
+    <article class="mod-card">
+      <div class="card-art">
+        <img src="https://r2.fivemanage.com/uSbXJlxcL8eE5iDGXa7RQ/v40_dlc_starterpack_menus_v2.jpg" alt="1World Studios Community Theme Pack Hub" />
+        <div class="art-badges">
+          <span class="pill-tag tag-sdk">Open SDK &middot; MIT</span>
+          <span class="pill-tag tag-ver" id="hub-packs-card">StarterPack v2.1.0</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Community Theme Pack Hub</h3>
+        <p>
+          Browse, preview, download, and submit custom PNG+JSON HUD themes and shared Frosted-Glass Menu &amp; Cursor
+          packs. Includes the official <strong>Starter Pack</strong> template and step-by-step
+          <strong>Beginner Creator Guide</strong> — zero coding required and live in-game Hot-Reload.
+        </p>
+        <div class="mini-chips">
+          <span class="mini-chip">PNG + JSON HUDs</span>
+          <span class="mini-chip">Pure-JSON Vectors</span>
+          <span class="mini-chip">Shared Menu Packs</span>
+          <span class="mini-chip">Free Submissions</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-aqua" href="https://1world-studios.github.io/1World-Dashboard-DLC/">Browse Theme Hub</a>
+          <a class="btn" href="https://github.com/1World-Studios/1World-Dashboard-DLC/issues/new?template=submit-theme-pack.yml" target="_blank" rel="noopener">Submit Pack</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1World-Drive (Coming Soon) -->
+    <article class="mod-card teaser">
+      <div class="card-art">
+        <div class="teaser-art">
+          <div class="teaser-title">1World-Drive</div>
+          <div class="teaser-sub">Coming soon...</div>
+        </div>
+        <div class="art-badges">
+          <span class="pill-tag tag-soon">In Development</span>
+          <span class="pill-tag tag-ver">Upcoming</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>1World-Drive</h3>
+        <p>
+          Coming soon... The next modular addition to the <strong>1World Studios</strong> portfolio — built from the
+          ground up with the same translucent Frosted-Glass UI standard and shared <code>plugins\1World-Themes\</code>
+          menu theme support.
+        </p>
+        <div class="mini-chips">
+          <span class="mini-chip">Coming Soon</span>
+          <span class="mini-chip">Shared Glass UI</span>
+          <span class="mini-chip">plugins\1World-Themes\</span>
+        </div>
+        <div class="card-actions">
+          <span class="btn btn-disabled">Coming Soon...</span>
+          <a class="btn" href="https://github.com/1World-Studios" target="_blank" rel="noopener">Watch on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Shared Studio Design Pillars -->
+  <section class="pillars-panel">
+    <h2>Built as One Unified Mod Suite</h2>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="pillar-tag">Performance First</span>
+        <h4>In-Process DX12 Rendering</h4>
+        <p>No external overlay windows fighting DirectFlip, VRR, or Frame Generation — native hardware rendering with automatic HDR10/scRGB support.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-tag">One Visual Identity</span>
+        <h4>Unified Frosted-Glass UI</h4>
+        <p>Every 1World Studios mod shares the same translucent Sunset-Glass menu layout, notification capsules, custom pointer cursor, and controller/mouse UX.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-tag">Shared Theme Ecosystem</span>
+        <h4>One Folder: <code>plugins\1World-Themes\</code></h4>
+        <p>Install a custom Menu Theme Pack once into <code>plugins\1World-Themes\</code> and carry your personal style seamlessly across current and upcoming 1World mods.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>1World Studios</strong> &middot;
+    <a href="https://github.com/1World-Studios" target="_blank" rel="noopener">GitHub</a> &middot;
+    <a href="https://gta6-mods.io/mods/1world-dashboard" target="_blank" rel="noopener">gta6-mods.io</a> &middot;
+    <a href="https://gta6-mods.fr/en/world-dashboard-8-dedicated-vehicle-cockpits-15-themes-unlimited-theme-dlc-packs/" target="_blank" rel="noopener">gta6-mods.fr</a> &middot;
+    <a href="https://gtaviki.com/mods/1212/1World-Dashboard" target="_blank" rel="noopener">gtaviki.com</a> &middot;
+    <a href="https://github.com/1World-Studios/1World-Dashboard/discussions/categories/ideas" target="_blank" rel="noopener">Discussions</a>
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  // Auto-sync live 1World-Dashboard version
+  fetch("https://raw.githubusercontent.com/1World-Studios/1World-Dashboard/main/version.json", { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : null)
+    .then(v => {
+      if (v && v.version) {
+        const tag = "v" + String(v.version).replace(/^v/i, "");
+        document.getElementById("dash-ver-metric").textContent = tag;
+        document.getElementById("dash-ver-card").textContent = tag;
+      }
+    })
+    .catch(() => {});
+
+  // Auto-sync live Community Theme Pack Hub count
+  fetch("https://raw.githubusercontent.com/1World-Studios/1World-Dashboard-DLC/main/docs/community-packs.json", { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && Array.isArray(d.packs)) {
+        const n = d.packs.length;
+        document.getElementById("hub-packs-metric").textContent = String(n);
+        document.getElementById("hub-packs-card").textContent = n === 1 ? "1 Pack Listed" : `${n} Packs Listed`;
+      }
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
